@@ -1,34 +1,50 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Thendralarasu S - Software Engineer Portfolio',
-  description: 'Full Stack Developer specializing in Python, ReactJS, Next.js, and AI solutions. Building scalable web applications with modern technologies.',
-  keywords: ['Software Engineer', 'Full Stack Developer', 'Python', 'React', 'Next.js', 'AI', 'Machine Learning', 'Web Development', 'Thendralarasu'],
+  title: 'Thendralarasu S - Full Stack & AI Developer',
+  description:
+    'Full Stack & AI Developer from Chennai. I build and ship AI-powered web apps with Next.js, TypeScript, Python, Supabase and LLMs like Gemini and OpenAI.',
+  keywords: [
+    'Thendralarasu',
+    'Full Stack Developer',
+    'AI Developer',
+    'Next.js',
+    'React',
+    'TypeScript',
+    'Python',
+    'Supabase',
+    'Gemini',
+    'QA',
+    'Chennai',
+  ],
   authors: [{ name: 'Thendralarasu S' }],
   openGraph: {
-    title: 'Thendralarasu S - Software Engineer',
-    description: 'Full Stack Developer specializing in Python, ReactJS, and AI solutions',
+    title: 'Thendralarasu S - Full Stack & AI Developer',
+    description: 'I build and ship AI-powered web apps end to end. See my live projects.',
+    url: 'https://thendralarasu-portfolio.vercel.app',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Thendralarasu S - Software Engineer',
-    description: 'Full Stack Developer specializing in Python, ReactJS, and AI solutions',
+    title: 'Thendralarasu S - Full Stack & AI Developer',
+    description: 'I build and ship AI-powered web apps end to end. See my live projects.',
   },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: '#020617',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${inter.className} bg-slate-950 text-white antialiased`}>{children}</body>
     </html>
   )
 }
